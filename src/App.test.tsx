@@ -21,7 +21,7 @@ describe('App', () => {
     it('renders the layout: navbar, popular channels sidebar and stores the header height', async () => {
         const { store } = renderApp('/');
 
-        expect(screen.getByText('Simple Twitch')).toBeInTheDocument();
+        expect(screen.getByText('Simple Gallery')).toBeInTheDocument();
         expect(screen.getByText('Popular channels')).toBeInTheDocument();
         expect(await screen.findAllByText('alex')).not.toHaveLength(0);
         expect(store.getState().userInterface.headerHeight).toEqual(expect.any(Number));

@@ -7,19 +7,25 @@
     width: 150px;
     cursor: pointer;
     border: 2px solid transparent;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition);
 }
 
 .Image:hover {
-    border: 2px solid #c466d4;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
 }
 
 .Item {
     margin: 0 0 20px 0;
-    color: white; 
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 500;
     width: fit-content;
+    transition: color var(--transition);
 }
 
 .Item:hover {
-    color: #c466d4;
+    color: var(--color-primary);
     cursor: pointer;
 }

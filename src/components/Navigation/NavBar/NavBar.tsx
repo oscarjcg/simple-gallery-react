@@ -18,7 +18,7 @@ const navBar = (props: NavBarProps) => (
     <header>
         <nav className={classes.Nav}>
             <ul className={classes.List}>
-                <p className={classes.Brand}>Simple Twitch</p>
+                <p className={classes.Brand}>Simple Gallery</p>
                 <NavItems items={props.items}></NavItems>
 
             </ul>

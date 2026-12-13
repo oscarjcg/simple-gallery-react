@@ -1,34 +1,37 @@
 .InputCommentContainer {
     text-align: center;
     flex: 0 1 auto;
-    background-color: black;
-
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding-top: 10px;
 }
 
 .InputCommentContainer input {
-    display:inline-block;
+    display: inline-block;
     height: 40px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     width: 80%;
 }
 
 .InputCommentContainer p {
-    color: white;
+    color: var(--color-text-muted);
 }
 
 .ActivePurple input {
     outline: none;
-    background-color: rgb(85, 85, 85);
-    color: white;
-    border-color: transparent;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 2px solid transparent;
     height: 30px;
+    padding: 0 10px;
+    transition: border-color var(--transition), background-color var(--transition);
+}
 
+.ActivePurple input::placeholder {
+    color: var(--color-text-muted);
 }
 
 .ActivePurple input:focus {
-    border: 2px solid #c466d4;
-    box-shadow: 0 0 0 1px #c466d4;
-    background-color: black;
+    border-color: var(--color-primary);
+    background-color: var(--color-bg);
 }

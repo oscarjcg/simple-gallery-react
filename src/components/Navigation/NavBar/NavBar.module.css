@@ -5,7 +5,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #333;
+    background-color: transparent;
 }
 
 .List > * {
@@ -15,17 +15,19 @@
 .Brand {
     margin: 0;
     padding-left: 20px;
-    color: #c466d4;
-    font-weight: bold;
-    font-size: 25px;
+    padding-right: 20px;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
 }
 
 .Nav {
     display: flex;
     flex-direction: row;
     align-items: center;
-    background-color: #333;
-
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
 }
 
 @media screen and (max-width: 600px) {

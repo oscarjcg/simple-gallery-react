@@ -1,7 +1,7 @@
 
 .Content {
     padding: 0 0 0 25px;
-    background-color: black;
+    background-color: var(--color-bg);
     overflow: auto;
 }
 .Header {
@@ -12,9 +12,11 @@
 
 .Image {
     margin-right: 20px;
+    border-radius: var(--radius);
 }
 
 .Title {
-    color: white;
+    color: var(--color-text);
     padding-right: 20px;
+    letter-spacing: -0.02em;
 }

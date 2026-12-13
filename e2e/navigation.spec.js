@@ -4,7 +4,7 @@ test.describe('navigation', () => {
     test('Discover shows recommended categories and channels', async ({ page }) => {
         await page.goto('/');
 
-        await expect(page.getByText('Simple Twitch')).toBeVisible();
+        await expect(page.getByText('Simple Gallery')).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Recommended categories' })).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Recommended Simulation' })).toBeVisible();
 

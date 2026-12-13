@@ -4,47 +4,76 @@
 
 .ActivePurple input {
     outline: none;
-    background-color: rgb(85, 85, 85);
-    color: white;
-    border-color: transparent;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 2px solid transparent;
+    border-top-left-radius: var(--radius-sm);
+    border-bottom-left-radius: var(--radius-sm);
     height: 30px;
+    padding: 0 10px;
+    transition: border-color var(--transition), background-color var(--transition);
+}
 
+.ActivePurple input::placeholder {
+    color: var(--color-text-muted);
 }
 
 .ActivePurple input:focus {
-    border: 2px solid #c466d4;
-    box-shadow: 0 0 0 1px #c466d4;
-    background-color: black;
+    border-color: var(--color-primary);
+    background-color: var(--color-bg);
 }
 
 .Icon {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-right-radius: var(--radius-sm);
+    overflow: hidden;
     margin-left: 2px;
     cursor: pointer;
 }
 
+.Icon path {
+    transition: fill var(--transition);
+}
+
+.Icon path:nth-child(1) {
+    fill: var(--color-surface-raised);
+}
+
+.Icon path:nth-child(2) {
+    fill: var(--color-text-muted);
+}
+
 .Icon:hover path:nth-child(1) {
-    fill: grey;
+    fill: var(--color-surface-hover);
+}
+
+.Icon:hover path:nth-child(2) {
+    fill: var(--color-text);
 }
 
 .IconContainer {
     display: inline-block;
 }
+
 .SearchItemContainer {
     position: absolute;
     z-index: 1;
-    width: 190px;
-    border-radius: 5px;
-    background-color: gray;
-    margin-top: 5px;
+    width: 240px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    margin-top: 6px;
+}
+
+.SearchItemContainer:empty {
+    display: none;
 }
 
 .SearchItem {
-    color: white;
-    padding: 12px 16px;
+    color: var(--color-text);
+    padding: 12px 16px 12px 0;
     text-decoration: none;
     display: block;
 }
@@ -52,10 +81,11 @@
 .Container {
     display: flex;
     align-items: center;
+    transition: background-color var(--transition);
 }
 
 .Container:hover {
-    background: #c466d4;
+    background-color: var(--color-surface-hover);
     cursor: pointer;
 }
 
@@ -65,6 +95,7 @@
 }
 
 .ImageCategory {
+    border-radius: 4px;
     margin: 10px;
 }
 

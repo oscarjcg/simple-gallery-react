@@ -1,9 +1,9 @@
 .CommentContainer {
-    display: flex;       
+    display: flex;
 }
 
 .CommentContainer p {
-    color: white;
+    color: var(--color-text);
     padding-left: 7px;
 }
 

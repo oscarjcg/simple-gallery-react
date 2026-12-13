@@ -1,15 +1,15 @@
-x-st-react: &st-react
+x-sg-react: &sg-react
   build:
     context: .
     dockerfile: Dockerfile
   volumes:
-    - .:/usr/src/simple-twitch-react
-    - node_modules:/usr/src/simple-twitch-react/node_modules
+    - .:/usr/src/simple-gallery-react
+    - node_modules:/usr/src/simple-gallery-react/node_modules
 
 services:
-  st-react:
-    <<: *st-react
-    container_name: st-react
+  sg-react:
+    <<: *sg-react
+    container_name: sg-react
     ports:
       - "3001:3000"
     environment:
@@ -17,24 +17,24 @@ services:
       - WDS_SOCKET_PORT=3001
     command: [sh, -c, "[ -d node_modules/.bin ] || npm install; npm start"]
 
-  st-react-build:
-    <<: *st-react
+  sg-react-build:
+    <<: *sg-react
     profiles: [build]
     command: [sh, -c, "[ -d node_modules/.bin ] || npm install; npm run build"]
 
-  st-react-test:
-    <<: *st-react
+  sg-react-test:
+    <<: *sg-react
     profiles: [test]
     environment:
       - CI=true
     command: [sh, -c, "[ -d node_modules/.bin ] || npm install; npm run test:ci"]
 
-  st-react-e2e:
-    <<: *st-react
+  sg-react-e2e:
+    <<: *sg-react
     build: !reset null
     image: mcr.microsoft.com/playwright:v1.65.1-noble
     profiles: [e2e]
-    working_dir: /usr/src/simple-twitch-react
+    working_dir: /usr/src/simple-gallery-react
     ipc: host
     environment:
       - CI=true

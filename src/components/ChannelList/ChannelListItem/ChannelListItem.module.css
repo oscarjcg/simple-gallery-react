@@ -13,8 +13,11 @@
 .Image {
     cursor: pointer;
     border: 2px solid transparent;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition);
 }
 
 .Image:hover {
-    border: 2px solid #c466d4;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
 }

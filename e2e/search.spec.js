@@ -33,7 +33,7 @@ test.describe('navbar search', () => {
         await navbar.getByPlaceholder('Search').fill('zel');
         await expect(navbar.getByRole('link', { name: 'Zelda' })).toBeVisible();
 
-        await page.getByText('Simple Twitch').click();
+        await page.getByText('Simple Gallery').click();
 
         await expect(navbar.getByRole('link', { name: 'Zelda' })).toHaveCount(0);
     });

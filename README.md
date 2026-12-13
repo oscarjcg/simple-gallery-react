@@ -1,4 +1,4 @@
-# SimpleTwitch
+# SimpleGallery
 
 [![Build](https://github.com/oscarjcg/simple-twitch-react/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-twitch-react/actions/workflows/build.yml)
 [![Tests](https://github.com/oscarjcg/simple-twitch-react/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-twitch-react/actions/workflows/tests.yml)
@@ -45,9 +45,9 @@
 * Start the dev server (http://localhost:3001). The first run installs packages into the `node_modules` volume.
     * `docker compose up`
 * Production build (output in `build/`)
-    * `docker compose run --rm st-react-build`
+    * `docker compose run --rm sg-react-build`
 * After changing `package.json`, reinstall packages
-    * `docker compose run --rm st-react npm install`
+    * `docker compose run --rm sg-react npm install`
 * Delete container (keeps image and `node_modules` volume)
     * `docker compose down`
 * Delete container and `node_modules` volume (clean reinstall on next start)
@@ -55,14 +55,14 @@
 
 **Tests** (all with Docker; the backend is mocked, so no network or backend is needed):
 * Type check (Jest does not check types, the dev server and `build` do but skip test files)
-    * `docker compose run --rm st-react npm run typecheck`
+    * `docker compose run --rm sg-react npm run typecheck`
 * Unit tests (Jest + Testing Library), `*.test.ts(x)` next to each file in `src/`
-    * Once: `docker compose run --rm st-react-test`
-    * Watch mode: `docker compose run --rm st-react npm test`
-    * Coverage (in `coverage/`): `docker compose run --rm st-react npm run test:coverage`
+    * Once: `docker compose run --rm sg-react-test`
+    * Watch mode: `docker compose run --rm sg-react npm test`
+    * Coverage (in `coverage/`): `docker compose run --rm sg-react npm run test:coverage`
 * UI tests (Playwright + Chromium), in `e2e/`. They start their own dev server inside the container
-    * `docker compose run --rm st-react-e2e`
-    * A single file: `docker compose run --rm st-react-e2e npx playwright test e2e/search.spec.js`
+    * `docker compose run --rm sg-react-e2e`
+    * A single file: `docker compose run --rm sg-react-e2e npx playwright test e2e/search.spec.js`
     * HTML report and failure traces in `playwright-report/` and `test-results/`
     * Fake backend data: `e2e/fixtures/data.js`, mocks: `e2e/support/mockApi.js`
 * When updating `@playwright/test` in `package.json`, also change the `mcr.microsoft.com/playwright:vX.Y.Z-noble` image in `docker-compose.yml` (they must match).

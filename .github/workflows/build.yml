@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Install packages
-        run: docker compose run --rm -T st-react npm ci
+        run: docker compose run --rm -T sg-react npm ci
 
       - name: Production build
-        run: docker compose --profile build run --rm -T st-react-build
+        run: docker compose --profile build run --rm -T sg-react-build
 
       - uses: actions/upload-artifact@v4
         with:

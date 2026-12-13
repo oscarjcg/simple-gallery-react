@@ -17,7 +17,7 @@ describe('NavBarCont', () => {
     it('shows the brand and the main links', () => {
         renderWithProviders(<NavBarCont />);
 
-        expect(screen.getByText('Simple Twitch')).toBeInTheDocument();
+        expect(screen.getByText('Simple Gallery')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Discover' })).toHaveClass('active');
         expect(screen.getByRole('link', { name: 'Browse' })).toHaveAttribute('href', '/directory');
     });
@@ -58,7 +58,7 @@ describe('NavBarCont', () => {
         await user.type(screen.getByPlaceholderText('Search'), 'min');
         await screen.findByRole('link', { name: 'minerva' });
 
-        fireEvent.mouseDown(screen.getByText('Simple Twitch'));
+        fireEvent.mouseDown(screen.getByText('Simple Gallery'));
 
         await waitFor(() => expect(screen.queryByRole('link', { name: 'minerva' })).not.toBeInTheDocument());
     });

@@ -1,11 +1,11 @@
 .Content {
-    background-color: black;
+    background-color: var(--color-bg);
     overflow: auto;
     padding: 25px 25px 25px 25px;
 }
 
 .Title {
-    color: white;
+    color: var(--color-text);
     margin-top: 0;
 }
 

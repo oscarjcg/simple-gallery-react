@@ -1,4 +1,4 @@
 .Content {
-    background-color: black;  
+    background-color: var(--color-bg);
     overflow: auto;
 }

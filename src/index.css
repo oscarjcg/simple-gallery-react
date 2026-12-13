@@ -1,10 +1,46 @@
+/* Design tokens: change the look of the whole app from here. */
+:root {
+  /* Dark scrollbars and form controls */
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --color-bg: #0f0f12;
+  --color-surface: #16161a;
+  --color-surface-raised: #1d1d22;
+  --color-surface-hover: #26262c;
+  --color-border: #26262c;
+
+  /* Text */
+  --color-text: #efeff1;
+  --color-text-muted: #a1a1aa;
+
+  /* Main color */
+  --color-primary: #2ec4b6;
+  --color-primary-light: #7fdcd3;
+  --color-on-primary: #0f0f12;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --transition: 150ms ease;
+
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Helvetica Neue", sans-serif;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+button {
+  font-family: inherit;
 }
 
 code {
